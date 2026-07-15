@@ -1,0 +1,3 @@
+import {StudentManager, type Student} from './student.js';import {CourseManager, type Course} from './course.js';import {DashboardManager} from './dashboard.js';
+const emailInput=document.querySelector<HTMLInputElement>('input[name="email"]');const selected=document.querySelector<HTMLSelectElement>('select');const app=document.querySelector<HTMLElement>('main');
+export const initialise=(student:Student,courses:Course[])=>{const students=new StudentManager();students.load();const catalogue=new CourseManager(courses);const dashboard=new DashboardManager(student,courses);if(emailInput)emailInput.setAttribute('autocomplete','email');if(selected)selected.dataset.ready='true';if(app)app.dataset.initialised='true';return {students,catalogue,dashboard}};
